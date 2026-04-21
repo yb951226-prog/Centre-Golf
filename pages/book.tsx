@@ -105,7 +105,7 @@ export default function BookPage() {
 
       <main className={styles.main}>
         <div className={styles.infoBox}>
-          💰 요금: 1시간 <strong>8,000원</strong> / 1시간30분 <strong>10,000원</strong><br />
+          💰 요금: 9홀 <strong>8,000원</strong> / 18홀 <strong>10,000원</strong><br />
           예약 후 계좌이체 완료 시 확정됩니다
         </div>
 
@@ -147,14 +147,14 @@ export default function BookPage() {
         {/* 이용 단위 */}
         {time && (
           <div className={styles.section}>
-            <label className={styles.label}>이용 시간 <span className={styles.req}>*</span></label>
+            <label className={styles.label}>이용 홀 <span className={styles.req}>*</span></label>
             <div className={styles.durGrid}>
               <button className={`${styles.durBtn} ${duration === 60 ? styles.selected : ''}`} onClick={() => setDuration(60)}>
-                <span className={styles.durMain}>1시간</span>
+                <span className={styles.durMain}>9홀</span>
                 <span className={styles.durSub}>8,000원</span>
               </button>
               <button className={`${styles.durBtn} ${duration === 90 ? styles.selected : ''}`} onClick={() => setDuration(90)}>
-                <span className={styles.durMain}>1시간 30분</span>
+                <span className={styles.durMain}>18홀</span>
                 <span className={styles.durSub}>10,000원</span>
               </button>
             </div>
