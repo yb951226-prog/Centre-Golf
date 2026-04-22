@@ -218,6 +218,7 @@ export default function BookPage() {
 
       <main className={styles.main}>
         <div className={styles.infoBox}>
+<<<<<<< HEAD
           📋 이용 요금은 <strong>관리비에 부과</strong>됩니다 · 최대 4인
         </div>
 
@@ -237,6 +238,12 @@ export default function BookPage() {
         </div>
 
         {/* 인원 */}
+=======
+          📋 이용 요금은 <strong>관리비에 부과</strong>됩니다<br />
+          동대표 확인 후 확정 안내드립니다
+        </div>
+
+>>>>>>> 1b020a4a7d597e75d03eb2153c9cf61b08f888de
         <div className={styles.section}>
           <label className={styles.label}>인원 수 <span className={styles.req}>*</span></label>
           <div className={styles.peopleRow}>
@@ -250,14 +257,12 @@ export default function BookPage() {
           </div>
         </div>
 
-        {/* 날짜 */}
         <div className={styles.section}>
           <label className={styles.label}>날짜 선택 <span className={styles.req}>*</span></label>
           <input type="date" className={styles.input} min={today} value={date}
             onChange={e => { setDate(e.target.value); setTime('') }} />
         </div>
 
-        {/* 시간 */}
         {date && (
           <div className={styles.section}>
             <label className={styles.label}>시작 시간 선택 <span className={styles.req}>*</span></label>
@@ -283,7 +288,6 @@ export default function BookPage() {
           </div>
         )}
 
-        {/* 동/호수 */}
         <div className={styles.section}>
           <label className={styles.label}>동/호수 <span className={styles.req}>*</span></label>
           <div className={styles.dongHoRow}>
@@ -301,14 +305,12 @@ export default function BookPage() {
           </div>
         </div>
 
-        {/* 이름 */}
         <div className={styles.section}>
           <label className={styles.label}>예약자 이름 <span className={styles.req}>*</span></label>
           <input type="text" className={styles.input} placeholder="홍길동" value={name}
             onChange={e => setName(e.target.value)} />
         </div>
 
-        {/* 연락처 */}
         <div className={styles.section}>
           <label className={styles.label}>연락처 <span className={styles.req}>*</span></label>
           <input type="tel" className={styles.input} placeholder="010-0000-0000" value={phone}
