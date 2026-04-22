@@ -121,11 +121,71 @@ export default function BookPage() {
 
       <main className={styles.main}>
         <div className={styles.infoBox}>
+<<<<<<< HEAD
           📋 이용 요금은 <strong>관리비에 부과</strong>됩니다<br />
           동대표 확인 후 확정 안내드립니다
         </div>
 
         {/* 인원 먼저 */}
+=======
+          💰 요금: 9홀 <strong>8,000원</strong> / 18홀 <strong>10,000원</strong><br />
+          예약 후 계좌이체 완료 시 확정됩니다
+        </div>
+
+        {/* 날짜 */}
+        <div className={styles.section}>
+          <label className={styles.label}>날짜 선택 <span className={styles.req}>*</span></label>
+          <input
+            type="date"
+            className={styles.input}
+            min={today}
+            value={date}
+            onChange={e => setDate(e.target.value)}
+          />
+        </div>
+
+        {/* 시간 */}
+        {date && (
+          <div className={styles.section}>
+            <label className={styles.label}>시간 선택 <span className={styles.req}>*</span></label>
+            <div className={styles.timeGrid}>
+              {SLOTS.map(s => {
+                const busy = bookedSlots.includes(s)
+                return (
+                  <button
+                    key={s}
+                    className={`${styles.timeBtn} ${busy ? styles.busy : ''} ${time === s ? styles.selected : ''}`}
+                    onClick={() => !busy && setTime(s)}
+                    disabled={busy}
+                  >
+                    {s}
+                    {busy && <span className={styles.busyLabel}>예약됨</span>}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 이용 단위 */}
+        {time && (
+          <div className={styles.section}>
+            <label className={styles.label}>이용 홀 <span className={styles.req}>*</span></label>
+            <div className={styles.durGrid}>
+              <button className={`${styles.durBtn} ${duration === 60 ? styles.selected : ''}`} onClick={() => setDuration(60)}>
+                <span className={styles.durMain}>9홀</span>
+                <span className={styles.durSub}>8,000원</span>
+              </button>
+              <button className={`${styles.durBtn} ${duration === 90 ? styles.selected : ''}`} onClick={() => setDuration(90)}>
+                <span className={styles.durMain}>18홀</span>
+                <span className={styles.durSub}>10,000원</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 인원 */}
+>>>>>>> 3bd0173ba04d48e5fce34eb02f1d8651c46da2a5
         <div className={styles.section}>
           <label className={styles.label}>인원 수 <span className={styles.req}>*</span></label>
           <div className={styles.peopleRow}>
