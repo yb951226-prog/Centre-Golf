@@ -8,7 +8,7 @@ const ALL_SLOTS = ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:0
 const DONGS = ['101','102','103','104','105','106','107','108','109','110','111','112']
 
 function calcDuration(people: number, holes: number): number {
-  return people * (holes === 9 ? 40 : 80)
+  return people * (holes === 9 ? 30 : 60)
 }
 
 function addMinutes(time: string, mins: number): string {
@@ -203,11 +203,11 @@ export default function BookPage() {
           <div className={styles.durGrid}>
             <button className={styles.durBtn + (holes === 9 ? ' ' + styles.selected : '')} onClick={() => setHoles(9)}>
               <span className={styles.durMain}>9홀</span>
-              <span className={styles.durSub}>1인 40분</span>
+              <span className={styles.durSub}>1인 30분</span>
             </button>
             <button className={styles.durBtn + (holes === 18 ? ' ' + styles.selected : '')} onClick={() => setHoles(18)}>
               <span className={styles.durMain}>18홀</span>
-              <span className={styles.durSub}>1인 80분</span>
+              <span className={styles.durSub}>1인 1시간</span>
             </button>
           </div>
         </div>
