@@ -6,6 +6,19 @@ import styles from '../styles/Home.module.css'
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
+function addMinutes(time: string, mins: number): string {
+  const [h, m] = time.split(':').map(Number)
+  const total = h * 60 + m + mins
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
+}
+
+function holeLabel(duration: number): string {
+  if (duration <= 40 * 1 + 30) return '9홀'
+  if (duration <= 40 * 2 + 30) return '9홀'
+  if (duration <= 80 * 1 + 30) return '18홀'
+  return duration <= 200 ? '9홀' : '18홀'
+}
+
 export default function Home() {
   const [year, setYear] = useState(new Date().getFullYear())
   const [month, setMonth] = useState(new Date().getMonth())
@@ -13,16 +26,13 @@ export default function Home() {
   const [selectedDay, setSelectedDay] = useState<{ date: string; list: Reservation[] } | null>(null)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    fetchReservations()
-  }, [year, month])
+  useEffect(() => { fetchReservations() }, [year, month])
 
   async function fetchReservations() {
     setLoading(true)
     const from = `${year}-${String(month + 1).padStart(2, '0')}-01`
     const lastDay = new Date(year, month + 1, 0).getDate()
     const to = `${year}-${String(month + 1).padStart(2, '0')}-${lastDay}`
-
     const { data } = await supabase
       .from('reservations')
       .select('*')
@@ -30,14 +40,12 @@ export default function Home() {
       .lte('date', to)
       .neq('status', 'cancelled')
       .order('time')
-
     setReservations(data || [])
     setLoading(false)
   }
 
   function changeMonth(dir: number) {
-    let m = month + dir
-    let y = year
+    let m = month + dir, y = year
     if (m < 0) { m = 11; y-- }
     if (m > 11) { m = 0; y++ }
     setMonth(m); setYear(y)
@@ -49,10 +57,6 @@ export default function Home() {
 
   function dateStr(d: number) {
     return `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-  }
-
-  function getRsvs(d: number) {
-    return reservations.filter(r => r.date === dateStr(d))
   }
 
   return (
@@ -68,44 +72,37 @@ export default function Home() {
       </header>
 
       <main className={styles.main}>
-        {/* 운영 안내 */}
         <div className={styles.infoBar}>
-          <span>🕘 운영시간 09:00 ~ 22:00</span>
-          <span>💰 1시간 8,000원 / 1.5시간 10,000원</span>
-          <span>👥 최대 8인</span>
+          <span>🕕 운영시간 06:00 ~ 23:00</span>
+          <span>⛳ 9홀 / 18홀 선택</span>
+          <span>👥 최대 4인 · 관리비 부과</span>
         </div>
 
-        {/* 월 이동 */}
         <div className={styles.monthNav}>
           <button onClick={() => changeMonth(-1)} className={styles.navBtn}>◀</button>
           <h2 className={styles.monthTitle}>{year}년 {month + 1}월</h2>
           <button onClick={() => changeMonth(1)} className={styles.navBtn}>▶</button>
         </div>
 
-        {/* 달력 */}
         <div className={styles.calendar}>
           {WEEKDAYS.map((w, i) => (
             <div key={w} className={`${styles.calHead} ${i === 0 ? styles.sun : i === 6 ? styles.sat : ''}`}>{w}</div>
           ))}
-          {Array.from({ length: firstDay }, (_, i) => (
-            <div key={`e${i}`} className={styles.empty} />
-          ))}
+          {Array.from({ length: firstDay }, (_, i) => <div key={`e${i}`} className={styles.empty} />)}
           {Array.from({ length: daysInMonth }, (_, i) => {
             const d = i + 1
             const ds = dateStr(d)
-            const rsvs = getRsvs(d)
+            const rsvs = reservations.filter(r => r.date === ds)
             const isToday = ds === todayStr
             const isPast = ds < todayStr
             const dow = new Date(year, month, d).getDay()
             return (
-              <div
-                key={d}
+              <div key={d}
                 className={`${styles.calDay} ${isToday ? styles.today : ''} ${isPast ? styles.past : ''}`}
-                onClick={() => setSelectedDay({ date: ds, list: rsvs })}
-              >
+                onClick={() => setSelectedDay({ date: ds, list: rsvs })}>
                 <span className={`${styles.dayNum} ${dow === 0 ? styles.sun : dow === 6 ? styles.sat : ''}`}>{d}</span>
                 {rsvs.map(r => (
-                  <span key={r.id} className={`${styles.badge} ${r.status === 'confirmed' ? styles.confirmed : styles.pending}`}>
+                  <span key={r.id} className={`${styles.badge} ${styles.confirmed}`}>
                     {r.time} {r.name}
                   </span>
                 ))}
@@ -114,16 +111,13 @@ export default function Home() {
           })}
         </div>
 
-        {/* 범례 */}
         <div className={styles.legend}>
-          <span><span className={`${styles.dot} ${styles.confirmed}`} />예약확정</span>
-          <span><span className={`${styles.dot} ${styles.pending}`} />입금대기</span>
+          <span><span className={`${styles.dot} ${styles.confirmed}`} />예약중</span>
         </div>
 
         {loading && <p className={styles.loading}>불러오는 중...</p>}
       </main>
 
-      {/* 날짜 상세 모달 */}
       {selectedDay && (
         <div className={styles.modalBg} onClick={() => setSelectedDay(null)}>
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
@@ -134,14 +128,13 @@ export default function Home() {
                 <div key={r.id} className={styles.modalRow}>
                   <div>
                     <strong>{r.time}</strong>
-                    <span className={styles.durTag}>{r.duration === 60 ? '1시간' : '1시간30분'}</span>
+                    <span className={styles.durTag}>~{addMinutes(r.time, r.duration)}</span>
+                    <span className={styles.durTag}>{(r as any).holes === 9 ? '9홀' : '18홀'}</span>
                     <span className={styles.durTag}>{r.people}명</span>
                   </div>
                   <div className={styles.modalRight}>
-                    <span>{r.name}</span>
-                    <span className={`${styles.badge} ${r.status === 'confirmed' ? styles.confirmed : styles.pending}`}>
-                      {r.status === 'confirmed' ? '확정' : '입금대기'}
-                    </span>
+                    <span>{(r as any).dong}동 {(r as any).ho}호</span>
+                    <span className={`${styles.badge} ${styles.confirmed}`}>예약중</span>
                   </div>
                 </div>
               ))

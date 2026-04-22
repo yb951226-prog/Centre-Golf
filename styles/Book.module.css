@@ -97,3 +97,25 @@
 .acTotal strong { color: #4ade80; }
 .acNote { font-size: 13px; color: #666; margin-bottom: 20px; }
 .backBtn { display: block; width: 100%; padding: 14px; background: #4ade80; border-radius: 12px; font-size: 16px; font-weight: 700; color: #1a1a1a; text-align: center; }
+
+.cancelModeBtn {
+  width: 100%; padding: 12px; margin-top: 10px;
+  background: none; border: 0.5px solid #d0d0c8;
+  border-radius: 12px; font-size: 14px; color: #888; cursor: pointer;
+}
+.cancelModeBtn:hover { background: #f5f5f0; }
+.cancelCard {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; border: 0.5px solid #e8e8e0; border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+.cancelInfo { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.cancelInfo strong { font-size: 15px; }
+.cancelInfo span { color: #888; font-size: 13px; }
+.cancelBtn2 {
+  padding: 8px 16px; background: #fff5f5;
+  border: 0.5px solid #fca5a5; border-radius: 8px;
+  font-size: 13px; color: #e53e3e; cursor: pointer;
+}
+.cancelBtn2:hover { background: #fee2e2; }
+.successNote { font-size: 12px; color: #999; margin-bottom: 16px; text-align: center; line-height: 1.6; }
