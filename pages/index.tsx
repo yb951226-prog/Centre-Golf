@@ -64,7 +64,7 @@ export default function Home() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div>
-            <p className={styles.aptName}>○○아파트 커뮤니티</p>
+            <p className={styles.aptName}>계양센트레빌1단지</p>
             <h1 className={styles.title}>⛳ 스크린골프장 예약</h1>
           </div>
           <Link href="/book" className={styles.bookBtn}>예약하기 →</Link>
