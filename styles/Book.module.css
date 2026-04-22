@@ -1,3 +1,13 @@
+.durationInfo { margin-top: 10px; font-size: 13px; color: var(--color-text-secondary, #666); }
+.durationInfo strong { color: #1a1a1a; }
+.durationNote { font-size: 12px; color: #999; }
+.timeEnd { display: block; font-size: 10px; color: #888; margin-top: 2px; }
+.timeSelected { margin-top: 10px; font-size: 13px; color: #1a1a1a; background: #f0fdf4; border-radius: 8px; padding: 8px 12px; }
+.dongHoRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dongHoGroup { display: flex; align-items: center; gap: 8px; }
+.dongHoGroup .input { flex: 1; }
+.dongHoLabel { font-size: 15px; color: #555; white-space: nowrap; }
+
 .container { min-height: 100vh; background: #f5f5f0; }
 
 .header { background: #1a1a1a; color: #fff; padding: 16px; }

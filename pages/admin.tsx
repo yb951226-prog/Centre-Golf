@@ -68,7 +68,7 @@ export default function AdminPage() {
       <header className={styles.header}>
         <h1 className={styles.title}>관리자 페이지</h1>
         {pendingCount > 0 && (
-          <span className={styles.badge}>입금대기 {pendingCount}건</span>
+          <span className={styles.badge}>확인대기 {pendingCount}건</span>
         )}
       </header>
 
@@ -102,15 +102,15 @@ export default function AdminPage() {
               </span>
             </div>
             <div className={styles.cardInfo}>
+              <span>🏠 {(r as any).dong}동 {(r as any).ho}호</span>
               <span>👤 {r.name}</span>
               <span>📱 {r.phone}</span>
               <span>👥 {r.people}명</span>
-              <span>💰 {r.fee.toLocaleString()}원</span>
             </div>
             <div className={styles.cardActions}>
               {r.status === 'pending' && (
                 <button className={styles.confirmBtn} onClick={() => updateStatus(r.id, 'confirmed')}>
-                  ✅ 입금 확인 → 예약 확정
+                  ✅ 확인 → 관리비 부과 확정
                 </button>
               )}
               <button className={styles.cancelBtn} onClick={() => {
