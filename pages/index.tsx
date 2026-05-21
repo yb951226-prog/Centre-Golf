@@ -133,7 +133,7 @@ export default function Home() {
                     <span className={styles.durTag}>{r.people}명</span>
                   </div>
                   <div className={styles.modalRight}>
-                    <span>{(r as any).dong}동 {r.name}</span>
+                    <span>{(r as any).dong}동 {r.name} </span>
                     <span className={`${styles.badge} ${styles.confirmed}`}>예약중</span>
                   </div>
                 </div>
